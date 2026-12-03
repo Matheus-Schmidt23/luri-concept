@@ -2,7 +2,9 @@
 
 Conceito visual da **Luri**, mascote da Alura: um capacete de escafandro com dois olhos luminosos atrás do vidro. Toda a expressão vive nos olhos; o capacete nunca muda.
 
-**Apresentação publicada:** https://claude.ai/artifact/4TQoVPszQpmMCnDuSAWfS2
+**Apresentação online:** https://luri-concept.vercel.app (deploy automático a cada push na `main`)
+
+**Artifact no Claude:** https://claude.ai/artifact/4TQoVPszQpmMCnDuSAWfS2
 
 ## Estrutura
 
