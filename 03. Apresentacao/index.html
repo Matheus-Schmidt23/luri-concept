@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luri — Visual Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@200;300;400;500;600&family=Encode+Sans+Expanded:wght@200;300;500&family=Roboto+Flex:opsz,wght@8..144,300;8..144,400;8..144,500;8..144,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --tb:#0429BC; --dv:#1F53E5; --db:#011676; --bu:#010C53; --nb:#0C0C0E; --ws:#F4F5F6;
+    --a300:#7A9FF0; --a50:#D1DEF9; --a600:#3165E7;
+    --ink:#1C1D21; --text2:#42444D; --muted:#6C707F; --line:rgba(28,29,33,.12);
+    --display:"Encode Sans",system-ui,sans-serif; --exp:"Encode Sans Expanded",sans-serif; --body:"Roboto Flex",system-ui,sans-serif;
+    --r:8px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--nb);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
+  .deck{height:100vh;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+  .wrap[hidden]{display:none}
+  .wrap{height:100vh;scroll-snap-align:start;overflow:hidden;position:relative}
+  .page{width:1920px;height:1080px;position:absolute;left:50%;top:50%;overflow:hidden;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center center;padding:96px 112px 120px}
+  .page.dark{background:var(--bu);color:#fff}
+  .page.black{background:var(--nb);color:#fff}
+  .page.light{background:#fff;color:var(--ink)}
+  .page.snow{background:var(--ws);color:var(--ink)}
+
+  /* kicker + títulos (padrão do guia) */
+  .kicker{display:flex;align-items:center;gap:14px;font-family:var(--display);font-weight:500;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .kicker .num{border:1px solid currentColor;padding:3px 10px;color:var(--tb);font-weight:500}
+  .dark .kicker,.black .kicker{color:#A7A9B4}
+  .dark .kicker .num,.black .kicker .num{color:var(--a300)}
+  h1,h2{font-family:var(--display);font-weight:300;letter-spacing:-.035em;line-height:1}
+  h2.title{font-size:84px;margin-top:20px}
+  h2.title .c2{color:var(--a600)}
+  .dark h2.title .c2,.black h2.title .c2{color:var(--a300)}
+  .lead{font-size:24px;line-height:1.4;color:var(--text2);max-width:62ch;margin-top:22px;font-weight:300}
+  .dark .lead,.black .lead{color:#C9D3F5}
+  .label-k{font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dv);margin-bottom:12px}
+  .dark .label-k,.black .label-k,.is-dark .label-k{color:var(--a300)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px 30px}
+  .card h3{font-family:var(--display);font-weight:500;font-size:24px;letter-spacing:-.01em;margin-bottom:10px}
+  .card p{font-size:18px;line-height:1.45;color:var(--text2)}
+  .card.is-dark{background:var(--db);border-color:rgba(255,255,255,.14);color:#fff}
+  .card.is-dark p{color:#C9D3F5}
+  .card .idx{font-family:var(--display);font-weight:300;font-size:34px;color:var(--a300);margin-bottom:6px;line-height:1}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips span{font-family:var(--display);font-weight:500;font-size:14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 16px;color:#fff}
+  .light .chips span,.snow .chips span{border-color:var(--line);background:var(--ws);color:var(--ink)}
+
+  /* rodapé fixo */
+  .foot{position:absolute;left:112px;right:112px;bottom:44px;display:flex;justify-content:space-between;align-items:center;font-family:var(--display);font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .dark .foot,.black .foot{color:#A7A9B4}
+  .foot svg{height:26px;width:auto;display:block}
+  .foot .logo{fill:var(--tb)}
+  .dark .foot .logo,.black .foot .logo{fill:#fff}
+  .foot .pg{display:flex;gap:28px;align-items:center}
+
+  /* ---------- P1 capa ---------- */
+  .p1{padding:0}
+  .p1 .bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 72% 50%,#0B37D6 0,#0429BC 22%,#010C53 58%,#04061C 100%)}
+  .p1 .vid{position:absolute;right:40px;top:50%;width:1000px;height:1000px;transform:translateY(-50%);object-fit:cover;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 44%,rgba(0,0,0,.6) 56%,transparent 69%);mask-image:radial-gradient(circle at 50% 50%,#000 44%,rgba(0,0,0,.6) 56%,transparent 69%)}
+  .p1 .txt{position:absolute;left:112px;top:50%;transform:translateY(-52%);z-index:2;max-width:900px}
+  .p1 h1{font-size:400px;letter-spacing:-.065em;line-height:.82;margin-top:26px;margin-left:-14px}
+  .p1 h1 em{font-style:normal;color:var(--a300)}
+  .p1 .sub{font-family:var(--display);font-weight:300;font-size:46px;line-height:1.16;letter-spacing:-.025em;max-width:700px;margin-top:34px}
+  .p1 .meta{margin-top:52px;display:flex;gap:44px;font-size:14px;letter-spacing:.1em;text-transform:uppercase;font-family:var(--display);font-weight:500;color:#A7A9B4}
+  .p1 .meta b{display:block;color:#fff;font-weight:500;margin-top:6px;letter-spacing:.02em;text-transform:none;font-size:18px}
+  .p1 .foot{z-index:2}
+
+  /* ---------- P2 conceito + vídeos ---------- */
+  .pg2 .grid{display:grid;grid-template-columns:1fr 864px;gap:56px;height:864px}
+  .pg2 .left{display:flex;flex-direction:column;height:864px}
+  .pg2 h2.title{font-size:72px;margin-top:16px}
+  .pg2 .cards{flex:1;display:grid;grid-auto-rows:1fr;gap:14px;margin-top:30px}
+  .pg2 .card{padding:24px 28px;display:flex;flex-direction:column;justify-content:center}
+  .pg2 .card h3{font-size:24px;margin-bottom:8px}
+  .pg2 .card p{font-size:17px;line-height:1.45}
+  .pg2 .persona{margin-top:24px;padding-bottom:6px}
+  .pg2 .persona .label-k{margin-bottom:10px}
+  /* hover */
+  .pg2 .card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;cursor:default}
+  .pg2 .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(4,41,188,.16);border-color:var(--dv)}
+  .pg2 .card.is-dark:hover{box-shadow:0 18px 44px rgba(4,41,188,.45);filter:brightness(1.08)}
+  .pg2 .chips span{transition:background .25s,color .25s,border-color .25s}
+  .pg2 .chips span:hover{background:var(--tb);color:#fff;border-color:var(--tb)}
+  .pg2 .vids figure{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+  .pg2 .vids figure:hover{transform:scale(1.025);box-shadow:0 20px 50px rgba(1,12,83,.35);z-index:2}
+  .pg2 .vids video{transition:transform .6s ease}
+  .pg2 .vids figure:hover video{transform:scale(1.05)}
+  .pg2 .vids figcaption{transition:padding-bottom .35s}
+  .pg2 .vids figure:hover figcaption{padding-bottom:24px}
+  .pg3 .emo figure{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background .35s}
+  .pg3 .emo figure:hover{transform:translateY(-5px);background:var(--tb);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .pg3 .emo figure:hover .n{color:#fff}
+  .pg2 .vids{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px;height:864px}
+  .pg2 .vids figure{position:relative;border-radius:var(--r);overflow:hidden;background:var(--bu)}
+  .pg2 .vids video{width:100%;height:100%;object-fit:cover;display:block}
+  .pg2 .vids figcaption{position:absolute;left:0;right:0;bottom:0;padding:56px 20px 18px;background:linear-gradient(180deg,rgba(1,12,83,0),rgba(1,12,83,.94));color:#fff}
+  .pg2 .vids figcaption b{display:block;font-family:var(--display);font-weight:500;font-size:21px;letter-spacing:-.01em}
+  .pg2 .vids figcaption span{font-size:14px;line-height:1.35;color:#C9D3F5;display:block;margin-top:3px}
+
+  /* ---------- P3 doze estados ---------- */
+  .pg3 .head{display:grid;grid-template-columns:1fr 560px;gap:48px;align-items:end}
+  .pg3 h2.title{font-size:64px;margin-top:14px;white-space:nowrap}
+  .pg3 .head p{font-size:16px;line-height:1.45;color:#C9D3F5;padding-bottom:6px}
+  .pg3 .head p strong{color:#fff;font-weight:500}
+  .pg3 .emo{margin-top:26px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .pg3 .emo figure{display:grid;grid-template-columns:224px 1fr;border-radius:var(--r);overflow:hidden;background:var(--db)}
+  .pg3 .emo img{width:224px;height:224px;object-fit:cover;display:block}
+  .pg3 .emo figcaption{padding:16px 14px 16px 18px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+  .pg3 .emo .n{font-family:var(--display);font-weight:300;font-size:26px;color:var(--a300);line-height:1;margin-bottom:auto}
+  .pg3 .emo b{display:block;font-family:var(--display);font-weight:500;font-size:19px;letter-spacing:-.01em}
+  .pg3 .emo span{font-size:13px;line-height:1.35;color:#C9D3F5;display:block}
+
+  /* ---------- P4 aplicações ---------- */
+  .pg4 .head{display:grid;grid-template-columns:1fr 560px;gap:48px;align-items:end}
+  .pg4 h2.title{font-size:64px;margin-top:14px;white-space:nowrap}
+  .pg4 .head p{font-size:16px;line-height:1.45;color:var(--text2);padding-bottom:6px}
+  .pg4 .apps{margin-top:26px;display:grid;grid-template-columns:560px 1fr 1fr;grid-template-rows:361px 361px;gap:16px}
+  .pg4 .box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+  .pg4 .box:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(4,41,188,.14);border-color:var(--dv)}
+  .pg4 .box .label-k{margin-bottom:12px}
+  .pg4 .av{border-radius:50%;object-fit:cover;display:block;flex:none}
+  /* chat */
+  .pg4 .chat{grid-row:1/3;padding:0;display:flex;flex-direction:column}
+  .pg4 .chat .bar{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+  .pg4 .chat .bar b{font-family:var(--display);font-weight:500;font-size:17px;display:block}
+  .pg4 .chat .bar small{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .pg4 .chat .bar small::before{content:"";width:8px;height:8px;border-radius:50%;background:#2DBE7F}
+  .pg4 .chat .bar .tag{margin-left:auto;font-family:var(--display);font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .pg4 .msgs{flex:1;padding:18px 20px;display:flex;flex-direction:column;gap:12px;background:var(--ws)}
+  .pg4 .msg{display:flex;gap:10px;align-items:flex-end;max-width:88%}
+  .pg4 .msg.me{align-self:flex-end;flex-direction:row-reverse}
+  .pg4 .msg .b{padding:11px 14px;border-radius:14px;font-size:15px;line-height:1.4;background:#fff;border:1px solid var(--line);color:var(--ink);border-bottom-left-radius:4px}
+  .pg4 .msg.me .b{background:var(--tb);color:#fff;border-color:var(--tb);border-bottom-left-radius:14px;border-bottom-right-radius:4px}
+  .pg4 .msg .b code{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;background:var(--a50);padding:1px 6px;border-radius:4px;color:var(--db)}
+  .pg4 .msg .st{font-size:11px;color:var(--muted);font-family:var(--display);font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-top:6px;display:block}
+  .pg4 .typing{display:inline-flex;gap:5px;padding:14px 16px}
+  .pg4 .typing i{width:8px;height:8px;border-radius:50%;background:var(--a300);animation:bounce 1.2s infinite}
+  .pg4 .typing i:nth-child(2){animation-delay:.2s}.pg4 .typing i:nth-child(3){animation-delay:.4s}
+  @keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-6px);opacity:1}}
+  .pg4 .composer{display:flex;align-items:center;gap:10px;padding:14px 20px;border-top:1px solid var(--line)}
+  .pg4 .composer span{flex:1;border:1px solid var(--line);border-radius:999px;padding:11px 16px;font-size:14.5px;color:var(--muted)}
+  .pg4 .composer em{width:40px;height:40px;border-radius:50%;background:var(--tb);display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px}
+  /* launcher */
+  .pg4 .site{position:absolute;inset:48px 20px 20px;background:var(--ws);border-radius:var(--r);border:1px solid var(--line);overflow:hidden}
+  .pg4 .site .l{position:absolute;left:18px;height:10px;border-radius:5px;background:#DADDE6}
+  .pg4 .site .hdr{position:absolute;left:0;right:0;top:0;height:34px;background:#fff;border-bottom:1px solid var(--line)}
+  .pg4 .fab{position:absolute;right:22px;bottom:22px;width:68px;height:68px;border-radius:50%;box-shadow:0 10px 28px rgba(4,41,188,.35);border:3px solid #fff}
+  .pg4 .fab::before{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--dv);animation:ring 1.8s ease-out infinite}
+  @keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+  .pg4 .fab img{width:100%;height:100%}
+  .pg4 .badge{position:absolute;right:16px;bottom:78px;background:#E8412C;color:#fff;font-family:var(--display);font-weight:600;font-size:12px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:2px solid #fff}
+  .pg4 .bubble{position:absolute;right:102px;bottom:34px;background:#fff;border:1px solid var(--line);border-radius:12px;border-bottom-right-radius:3px;padding:10px 14px;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.08);white-space:nowrap}
+  /* feedback */
+  .pg4 .fb{display:grid;gap:10px}
+  .pg4 .fb div{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:var(--r);border:1px solid var(--line);background:var(--ws)}
+  .pg4 .fb b{display:block;font-family:var(--display);font-weight:500;font-size:16px;white-space:nowrap}
+  .pg4 .fb span{font-size:13.5px;color:var(--text2);line-height:1.35;display:block}
+  .pg4 .fb .ok{border-left:4px solid #2DBE7F}.pg4 .fb .warn{border-left:4px solid var(--dv)}.pg4 .fb .err{border-left:4px solid #E8412C}
+  /* loading */
+  .pg4 .load{display:flex;align-items:center;gap:18px;padding:16px;border-radius:var(--r);background:var(--bu);color:#fff;margin-top:4px}
+  .pg4 .load b{display:block;font-family:var(--display);font-weight:500;font-size:17px;margin-bottom:6px}
+  .pg4 .load small{font-size:13px;color:#C9D3F5;display:block}
+  .pg4 .bar2{height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:12px}
+  .pg4 .bar2 i{display:block;height:100%;width:40%;background:var(--a300);border-radius:3px;animation:slide 1.6s ease-in-out infinite}
+  @keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+  .pg4 .skel{margin-top:14px;display:grid;gap:8px}
+  .pg4 .skel i{display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,#E6E8EF 0,#F4F5F6 40%,#E6E8EF 80%);background-size:200% 100%;animation:shimmer 1.4s infinite}
+  @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  /* icons */
+  .pg4 .icons{display:flex;align-items:flex-end;gap:22px;margin-top:6px}
+  .pg4 .icons figure{text-align:center;font-family:var(--display);font-weight:500;font-size:11.5px;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+  .pg4 .icons img{display:block;margin:0 auto 8px}
+  .pg4 .icons .app{width:72px;height:72px;border-radius:18px;background:var(--tb);display:grid;place-items:center;margin:0 auto 8px}
+  .pg4 .icons .app img{margin:0;width:54px;height:54px}
+  .pg4 .tabrow{margin-top:16px;display:flex;align-items:center;gap:8px;background:var(--ws);border:1px solid var(--line);border-radius:8px 8px 0 0;padding:8px 12px;font-size:13px;color:var(--text2)}
+  .pg4 .tabrow img{width:16px;height:16px}
+  .pg4 .notif{margin-top:14px;display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+  .pg4 .notif b{display:block;font-family:var(--display);font-weight:500;font-size:14px}
+  .pg4 .notif span{font-size:13px;color:var(--text2);display:block}
+  .pg4 .notif small{margin-left:auto;font-size:11px;color:var(--muted);align-self:flex-start}
+
+  /* navegação */
+  .nav{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:5}
+  .nav a{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.35);display:block;transition:.2s}
+  .nav a.on{background:#fff;transform:scale(1.4)}
+  .hint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);font-family:var(--display);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);z-index:5}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- ========== 1 CAPA ========== -->
+<div class="wrap" id="p1"><section class="page dark p1">
+  <div class="bg"></div>
+  <video class="vid" src="assets/v00_capa.mp4" autoplay muted loop playsinline></video>
+  <div class="txt">
+    <div class="kicker"><span class="num">01</span> Visual Concept · Mascote Alura</div>
+    <h1>Luri<em>.</em></h1>
+    <p class="sub">A mascote que mergulha no conhecimento junto com quem aprende.</p>
+    <div class="meta">
+      <div>Versão<b>Conceito v1 · para aprovação</b></div>
+      <div>Data<b>Dezembro 2026</b></div>
+      <div>Base<b>Brand Guidelines Alura V2.0</b></div>
+    </div>
+  </div>
+  <div class="foot"><svg viewBox="0 0 107 32" class="logo" aria-label="Alura"><path d="M21.73,32L15.4,5.66c-.2-.8-.46-1.31-.8-1.57-.34-.26-.9-.39-1.73-.39s-1.4.13-1.73.39c-.33.26-.6.77-.8,1.57l-6.33,26.34H0L6.56,4.72c.36-1.41,1.13-2.56,2.29-3.42C10,.44,11.36,0,12.87,0s2.87.44,4.03,1.3c1.16.86,1.92,2.01,2.29,3.43l6.56,27.27h-4.01,0Z"/><path d="M34.23,0h-3.89v32h3.89V0Z"/><path d="M47.92,32c-2.58,0-4.6-.7-5.99-2.08-1.39-1.38-2.09-3.39-2.09-5.96v-15.11h3.89v14.72c0,1.35.1,2.31.31,2.94.23.69.66,1.18,1.29,1.44.58.24,1.47.36,2.72.36h9.38V8.84h3.89v23.16h-13.41Z"/><path d="M66.95,32v-15.11c0-2.57.75-4.57,2.22-5.95,1.48-1.39,3.6-2.09,6.31-2.09h4.39v3.7h-4.7c-1.24,0-2.13.12-2.72.36-.63.26-1.07.75-1.29,1.44-.21.63-.31,1.59-.31,2.94v14.72h-3.9Z"/><path d="M91.16,32c-1.03,0-1.98-.26-2.84-.77-.86-.51-1.56-1.2-2.07-2.06-.51-.85-.77-1.8-.77-2.82,0-1.16.34-2.23,1-3.2.67-.97,1.55-1.66,2.63-2.08l13.91-5.31-.03-.28c-.05-.47-.12-.84-.22-1.14-.22-.69-.66-1.18-1.29-1.44-.58-.24-1.47-.36-2.72-.36h-12.83v-3.7h12.52c2.71,0,4.82.7,6.3,2.09,1.47,1.38,2.22,3.38,2.22,5.95v10.52c0,1.27-.44,2.33-1.34,3.24-.9.91-1.97,1.35-3.27,1.35h-11.2ZM90.54,24.68c-.5.18-.81.38-.96.64-.14.24-.2.6-.2,1.15,0,.73.12,1.2.37,1.45.25.25.7.37,1.41.37h11.2c.13,0,.32-.04.5-.22.14-.14.22-.31.22-.5v-7.7l-12.54,4.8Z"/></svg><div class="pg"><span>Luri · Visual Concept</span><span>1 / 3</span></div></div>
+</section></div>
+
+<!-- ========== 2 CONCEITO + MOVIMENTO ========== -->
+<div class="wrap" id="p2"><section class="page light pg2">
+  <div class="grid">
+    <div class="left">
+      <div class="kicker"><span class="num">02</span> Conceito</div>
+      <h2 class="title">Por que um <span class="c2">escafandro?</span></h2>
+      <div class="cards">
+        <div class="card is-dark" style="background:var(--tb)">
+          <div class="label-k" style="color:#D1DEF9">A ideia</div>
+          <h3>Mergulho profundo</h3>
+          <p>Aprender tecnologia é descer a um lugar que ainda não se conhece. Luri é quem vai junto: acompanha, ilumina e aponta o caminho. O oceano é o Blue Universe da Alura.</p>
+        </div>
+        <div class="card">
+          <div class="label-k">Forma</div>
+          <h3>O círculo como cabeça</h3>
+          <p>O círculo é a forma essencial da linguagem Alura: comunidade em movimento, com o aluno no centro. A cúpula esférica traz essa geometria para o personagem sem virar decoração.</p>
+        </div>
+        <div class="card">
+          <div class="label-k">Expressão</div>
+          <h3>Sem boca. Só olhar.</h3>
+          <p>Tudo o que Luri sente passa pelos dois olhos luminosos atrás do vidro. Menos elementos, mais clareza: lê em qualquer tamanho e nunca fica infantil.</p>
+        </div>
+      </div>
+      <div class="persona">
+        <div class="label-k">Personalidade (herdada da marca)</div>
+        <div class="chips"><span>Pessoal</span><span>Encorajadora</span><span>Acolhedora</span><span>Mentora</span><span>Inteligente</span><span>Realista</span></div>
+      </div>
+    </div>
+    <div class="vids">
+      <figure><video src="assets/v01_idle.mp4" autoplay muted loop playsinline></video><figcaption><b>Idle e piscada</b><span>Flutua, pisca, olha de lado. O estado “viva” do chat.</span></figcaption></figure>
+      <figure><video src="assets/v02_feliz.mp4" autoplay muted loop playsinline></video><figcaption><b>Feliz</b><span>Olhos viram arcos, pulinho curto, bolhas.</span></figcaption></figure>
+      <figure><video src="assets/v03_eureka.mp4" autoplay muted loop playsinline></video><figcaption><b>Concentrada → eureka</b><span>Fendas de foco, piscada e os olhos explodem em círculos com bolhas.</span></figcaption></figure>
+      <figure><video src="assets/v04_confusa.mp4" autoplay muted loop playsinline></video><figcaption><b>Confusa → entendi</b><span>Espirais girando, balanço do capacete e os olhos viram arcos felizes.</span></figcaption></figure>
+    </div>
+  </div>
+  <div class="foot"><svg viewBox="0 0 107 32" class="logo" aria-label="Alura"><path d="M21.73,32L15.4,5.66c-.2-.8-.46-1.31-.8-1.57-.34-.26-.9-.39-1.73-.39s-1.4.13-1.73.39c-.33.26-.6.77-.8,1.57l-6.33,26.34H0L6.56,4.72c.36-1.41,1.13-2.56,2.29-3.42C10,.44,11.36,0,12.87,0s2.87.44,4.03,1.3c1.16.86,1.92,2.01,2.29,3.43l6.56,27.27h-4.01,0Z"/><path d="M34.23,0h-3.89v32h3.89V0Z"/><path d="M47.92,32c-2.58,0-4.6-.7-5.99-2.08-1.39-1.38-2.09-3.39-2.09-5.96v-15.11h3.89v14.72c0,1.35.1,2.31.31,2.94.23.69.66,1.18,1.29,1.44.58.24,1.47.36,2.72.36h9.38V8.84h3.89v23.16h-13.41Z"/><path d="M66.95,32v-15.11c0-2.57.75-4.57,2.22-5.95,1.48-1.39,3.6-2.09,6.31-2.09h4.39v3.7h-4.7c-1.24,0-2.13.12-2.72.36-.63.26-1.07.75-1.29,1.44-.21.63-.31,1.59-.31,2.94v14.72h-3.9Z"/><path d="M91.16,32c-1.03,0-1.98-.26-2.84-.77-.86-.51-1.56-1.2-2.07-2.06-.51-.85-.77-1.8-.77-2.82,0-1.16.34-2.23,1-3.2.67-.97,1.55-1.66,2.63-2.08l13.91-5.31-.03-.28c-.05-.47-.12-.84-.22-1.14-.22-.69-.66-1.18-1.29-1.44-.58-.24-1.47-.36-2.72-.36h-12.83v-3.7h12.52c2.71,0,4.82.7,6.3,2.09,1.47,1.38,2.22,3.38,2.22,5.95v10.52c0,1.27-.44,2.33-1.34,3.24-.9.91-1.97,1.35-3.27,1.35h-11.2ZM90.54,24.68c-.5.18-.81.38-.96.64-.14.24-.2.6-.2,1.15,0,.73.12,1.2.37,1.45.25.25.7.37,1.41.37h11.2c.13,0,.32-.04.5-.22.14-.14.22-.31.22-.5v-7.7l-12.54,4.8Z"/></svg><div class="pg"><span>Luri · Visual Concept</span><span>2 / 3</span></div></div>
+</section></div>
+
+<!-- ========== 3 SEIS ESTADOS ========== -->
+<div class="wrap" id="p3"><section class="page dark pg3">
+  <div class="head">
+    <div>
+      <div class="kicker"><span class="num">03</span> Sistema de expressão</div>
+      <h2 class="title">Doze estados. <span class="c2">Só os olhos mudam.</span></h2>
+    </div>
+    <p><strong>Cúpula, aro, escotilhas e colar nunca mudam.</strong> Toda a emoção vive em duas formas de luz atrás do vidro: altura, largura, inclinação e intensidade do brilho. É por isso que Luri continua a mesma em 28 px.</p>
+  </div>
+  <div class="emo">
+    <figure><img src="assets/01_neutra.jpg" alt=""><figcaption><div class="n">01</div><b>Neutra</b><span>Padrão no chat. Atenta, disponível.</span></figcaption></figure>
+    <figure><img src="assets/02_feliz.jpg" alt=""><figcaption><div class="n">02</div><b>Feliz</b><span>Exercício certo, conquista.</span></figcaption></figure>
+    <figure><img src="assets/03_pensando.jpg" alt=""><figcaption><div class="n">03</div><b>Pensando</b><span>Processando, carregando.</span></figcaption></figure>
+    <figure><img src="assets/04_curiosa.jpg" alt=""><figcaption><div class="n">04</div><b>Curiosa</b><span>Pede esclarecimento.</span></figcaption></figure>
+    <figure><img src="assets/05_surpresa.jpg" alt=""><figcaption><div class="n">05</div><b>Surpresa</b><span>Novidade, destaque.</span></figcaption></figure>
+    <figure><img src="assets/06_concentrada.jpg" alt=""><figcaption><div class="n">06</div><b>Concentrada</b><span>Tarefa longa, modo foco.</span></figcaption></figure>
+    <figure><img src="assets/07_piscadela.jpg" alt=""><figcaption><div class="n">07</div><b>Piscadela</b><span>Dica, easter egg.</span></figcaption></figure>
+    <figure><img src="assets/08_empatica.jpg" alt=""><figcaption><div class="n">08</div><b>Empática</b><span>Erro do aluno, acolhimento.</span></figcaption></figure>
+    <figure><img src="assets/09_standby.jpg" alt=""><figcaption><div class="n">09</div><b>Standby</b><span>Inatividade, descanso.</span></figcaption></figure>
+    <figure><img src="assets/10_ops.jpg" alt=""><figcaption><div class="n">10</div><b>Ops</b><span>Falha do sistema, “deu ruim”.</span></figcaption></figure>
+    <figure><img src="assets/11_confusa.jpg" alt=""><figcaption><div class="n">11</div><b>Confusa</b><span>Não entendi, reformule.</span></figcaption></figure>
+    <figure><img src="assets/12_encantada.jpg" alt=""><figcaption><div class="n">12</div><b>Encantada</b><span>Elogio, solução brilhante.</span></figcaption></figure>
+  </div>
+  <div class="foot"><svg viewBox="0 0 107 32" class="logo" aria-label="Alura"><path d="M21.73,32L15.4,5.66c-.2-.8-.46-1.31-.8-1.57-.34-.26-.9-.39-1.73-.39s-1.4.13-1.73.39c-.33.26-.6.77-.8,1.57l-6.33,26.34H0L6.56,4.72c.36-1.41,1.13-2.56,2.29-3.42C10,.44,11.36,0,12.87,0s2.87.44,4.03,1.3c1.16.86,1.92,2.01,2.29,3.43l6.56,27.27h-4.01,0Z"/><path d="M34.23,0h-3.89v32h3.89V0Z"/><path d="M47.92,32c-2.58,0-4.6-.7-5.99-2.08-1.39-1.38-2.09-3.39-2.09-5.96v-15.11h3.89v14.72c0,1.35.1,2.31.31,2.94.23.69.66,1.18,1.29,1.44.58.24,1.47.36,2.72.36h9.38V8.84h3.89v23.16h-13.41Z"/><path d="M66.95,32v-15.11c0-2.57.75-4.57,2.22-5.95,1.48-1.39,3.6-2.09,6.31-2.09h4.39v3.7h-4.7c-1.24,0-2.13.12-2.72.36-.63.26-1.07.75-1.29,1.44-.21.63-.31,1.59-.31,2.94v14.72h-3.9Z"/><path d="M91.16,32c-1.03,0-1.98-.26-2.84-.77-.86-.51-1.56-1.2-2.07-2.06-.51-.85-.77-1.8-.77-2.82,0-1.16.34-2.23,1-3.2.67-.97,1.55-1.66,2.63-2.08l13.91-5.31-.03-.28c-.05-.47-.12-.84-.22-1.14-.22-.69-.66-1.18-1.29-1.44-.58-.24-1.47-.36-2.72-.36h-12.83v-3.7h12.52c2.71,0,4.82.7,6.3,2.09,1.47,1.38,2.22,3.38,2.22,5.95v10.52c0,1.27-.44,2.33-1.34,3.24-.9.91-1.97,1.35-3.27,1.35h-11.2ZM90.54,24.68c-.5.18-.81.38-.96.64-.14.24-.2.6-.2,1.15,0,.73.12,1.2.37,1.45.25.25.7.37,1.41.37h11.2c.13,0,.32-.04.5-.22.14-.14.22-.31.22-.5v-7.7l-12.54,4.8Z"/></svg><div class="pg"><span>Luri · Visual Concept</span><span>3 / 3</span></div></div>
+</section></div>
+<!-- ========== 4 APLICAÇÕES ========== -->
+<div class="wrap" id="p4" hidden><section class="page snow pg4">
+  <div class="head">
+    <div>
+      <div class="kicker"><span class="num">04</span> Aplicações</div>
+      <h2 class="title">Luri em uso. <span class="c2">Do chat ao favicon.</span></h2>
+    </div>
+    <p>Os estados viram linguagem de interface: a Luri responde, espera, comemora e acolhe o erro. Os mockups abaixo usam só os doze estados e a versão flat.</p>
+  </div>
+  <div class="apps">
+    <div class="box chat">
+      <div class="bar"><img class="av" src="assets/01_neutra.jpg" width="40" height="40" alt=""><div><b>Luri</b><small>Online · responde em segundos</small></div><span class="tag">Chat · Alura</span></div>
+      <div class="msgs">
+        <div class="msg"><img class="av" src="assets/02_feliz.jpg" width="32" height="32" alt=""><div><div class="b">Oi! Eu sou a Luri. Tô aqui pra mergulhar nesse conteúdo com você. Por onde começamos?</div><span class="st">Estado: feliz</span></div></div>
+        <div class="msg me"><div class="b">Meu teste quebrou e não sei por quê.</div></div>
+        <div class="msg"><img class="av" src="assets/04_curiosa.jpg" width="32" height="32" alt=""><div><div class="b">Me mostra o erro? Pode colar a mensagem completa que eu leio com você.</div><span class="st">Estado: curiosa</span></div></div>
+        <div class="msg me"><div class="b"><code>TypeError: undefined is not a function</code></div></div>
+        <div class="msg"><img class="av" src="assets/08_empatica.jpg" width="32" height="32" alt=""><div><div class="b">Esse é clássico, acontece com todo mundo. Vamos olhar a linha 12 juntos.</div><span class="st">Estado: empática</span></div></div>
+        <div class="msg"><img class="av" src="assets/03_pensando.jpg" width="32" height="32" alt=""><div><div class="b typing"><i></i><i></i><i></i></div><span class="st">Estado: pensando</span></div></div>
+      </div>
+      <div class="composer"><span>Pergunte para a Luri…</span><em>↑</em></div>
+    </div>
+
+    <div class="box">
+      <div class="label-k">Botão flutuante</div>
+      <div class="site">
+        <div class="hdr"></div>
+        <div class="l" style="top:56px;width:180px;height:14px"></div>
+        <div class="l" style="top:84px;width:300px"></div>
+        <div class="l" style="top:102px;width:260px"></div>
+        <div class="l" style="top:120px;width:280px"></div>
+        <div class="l" style="top:150px;width:120px;height:14px"></div>
+        <div class="l" style="top:178px;width:290px"></div>
+        <div class="l" style="top:196px;width:240px"></div>
+        <div class="bubble">Travou em algo? 👋</div>
+        <div class="fab"><img class="av" src="assets/07_piscadela.jpg" alt=""></div>
+        <div class="badge">1</div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="label-k">Carregando e estados de espera</div>
+      <div class="load"><img class="av" src="assets/03_pensando.jpg" width="64" height="64" alt=""><div style="flex:1"><b>Analisando seu código…</b><small>Rodando os testes do exercício 4</small><div class="bar2"><i></i></div></div></div>
+      <div class="skel"><i style="width:90%"></i><i style="width:70%"></i><i style="width:80%"></i></div>
+      <div class="notif"><img class="av" src="assets/09_standby.jpg" width="38" height="38" alt=""><div><b>Luri · agora</b><span>Sua trilha de hoje tem 2 aulas curtas. Bora?</span></div><small>Push</small></div>
+    </div>
+
+    <div class="box">
+      <div class="label-k">Feedback de exercício</div>
+      <div class="fb">
+        <div class="ok"><img class="av" src="assets/12_encantada.jpg" width="48" height="48" alt=""><div><b>Mandou bem!</b><span>Todos os testes passaram. Solução elegante.</span></div></div>
+        <div class="warn"><img class="av" src="assets/04_curiosa.jpg" width="48" height="48" alt=""><div><b>Quase lá.</b><span>Funciona, mas dá pra simplificar o loop da linha 8.</span></div></div>
+        <div class="err"><img class="av" src="assets/08_empatica.jpg" width="48" height="48" alt=""><div><b>Ainda não.</b><span>O teste 3 falhou. Quer uma dica antes de tentar de novo?</span></div></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="label-k">Ícones, favicon e erro</div>
+      <div class="icons">
+        <figure><div class="app"><img src="assets/luri-flat-nobg.svg" alt=""></div>App 72</figure>
+        <figure><img src="assets/luri-flat-nobg.svg" width="48" height="48" alt="">48</figure>
+        <figure><img src="assets/luri-flat-nobg.svg" width="32" height="32" alt="">32</figure>
+        <figure><img src="assets/luri-flat-nobg.svg" width="16" height="16" alt="">16</figure>
+        <figure><img class="av" src="assets/01_neutra.jpg" width="48" height="48" alt="">Avatar 48</figure>
+        <figure><img class="av" src="assets/01_neutra.jpg" width="28" height="28" alt="">28</figure>
+      </div>
+      <div class="tabrow"><img src="assets/luri-flat-nobg.svg" alt=""> Luri · Alura <span style="margin-left:auto;color:var(--muted)">×</span></div>
+      <div class="fb" style="margin-top:14px"><div class="err"><img class="av" src="assets/10_ops.jpg" width="48" height="48" alt=""><div><b>Ops, algo deu errado.</b><span>Não consegui carregar a aula. Tentar de novo?</span></div></div></div>
+    </div>
+  </div>
+  <div class="foot"><svg viewBox="0 0 107 32" class="logo" aria-label="Alura"><path d="M21.73,32L15.4,5.66c-.2-.8-.46-1.31-.8-1.57-.34-.26-.9-.39-1.73-.39s-1.4.13-1.73.39c-.33.26-.6.77-.8,1.57l-6.33,26.34H0L6.56,4.72c.36-1.41,1.13-2.56,2.29-3.42C10,.44,11.36,0,12.87,0s2.87.44,4.03,1.3c1.16.86,1.92,2.01,2.29,3.43l6.56,27.27h-4.01,0Z"/><path d="M34.23,0h-3.89v32h3.89V0Z"/><path d="M47.92,32c-2.58,0-4.6-.7-5.99-2.08-1.39-1.38-2.09-3.39-2.09-5.96v-15.11h3.89v14.72c0,1.35.1,2.31.31,2.94.23.69.66,1.18,1.29,1.44.58.24,1.47.36,2.72.36h9.38V8.84h3.89v23.16h-13.41Z"/><path d="M66.95,32v-15.11c0-2.57.75-4.57,2.22-5.95,1.48-1.39,3.6-2.09,6.31-2.09h4.39v3.7h-4.7c-1.24,0-2.13.12-2.72.36-.63.26-1.07.75-1.29,1.44-.21.63-.31,1.59-.31,2.94v14.72h-3.9Z"/><path d="M91.16,32c-1.03,0-1.98-.26-2.84-.77-.86-.51-1.56-1.2-2.07-2.06-.51-.85-.77-1.8-.77-2.82,0-1.16.34-2.23,1-3.2.67-.97,1.55-1.66,2.63-2.08l13.91-5.31-.03-.28c-.05-.47-.12-.84-.22-1.14-.22-.69-.66-1.18-1.29-1.44-.58-.24-1.47-.36-2.72-.36h-12.83v-3.7h12.52c2.71,0,4.82.7,6.3,2.09,1.47,1.38,2.22,3.38,2.22,5.95v10.52c0,1.27-.44,2.33-1.34,3.24-.9.91-1.97,1.35-3.27,1.35h-11.2ZM90.54,24.68c-.5.18-.81.38-.96.64-.14.24-.2.6-.2,1.15,0,.73.12,1.2.37,1.45.25.25.7.37,1.41.37h11.2c.13,0,.32-.04.5-.22.14-.14.22-.31.22-.5v-7.7l-12.54,4.8Z"/></svg><div class="pg"><span>Luri · Visual Concept</span><span>4 / 4</span></div></div>
+</section></div>
+</div>
+
+<nav class="nav" id="nav"><a href="#p1" class="on"></a><a href="#p2"></a><a href="#p3"></a></nav>
+<div class="hint">← ↑ ↓ → para navegar</div>
+<script>
+(function(){
+  var deck=document.getElementById('deck');
+  function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);document.documentElement.style.setProperty('--s',s);}
+  fit();addEventListener('resize',fit);
+  var wraps=[].slice.call(document.querySelectorAll('.wrap:not([hidden])')),dots=[].slice.call(document.querySelectorAll('#nav a'));
+  function cur(){return Math.round(deck.scrollTop/innerHeight);}
+  function go(i){i=Math.max(0,Math.min(wraps.length-1,i));deck.scrollTo({top:i*innerHeight,behavior:'smooth'});}
+  deck.addEventListener('scroll',function(){var i=cur();dots.forEach(function(d,k){d.classList.toggle('on',k===i);});});
+  dots.forEach(function(d,k){d.addEventListener('click',function(e){e.preventDefault();go(k);});});
+  addEventListener('keydown',function(e){
+    if(e.key==='ArrowDown'||e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur()+1);}
+    if(e.key==='ArrowUp'||e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur()-1);}
+  });
+  var h=(location.hash||'').replace('#p','');if(h){go(parseInt(h,10)-1);}
+  document.querySelectorAll('video').forEach(function(v){v.play().catch(function(){});});
+})();
+</script>
+</body>
+</html>
