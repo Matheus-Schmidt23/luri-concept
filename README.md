@@ -12,6 +12,7 @@ Conceito visual da **Luri**, mascote da Alura: um capacete de escafandro com doi
 - `01. Estudos de conceito/` — estudos iniciais (direções, refino do aro e dos olhos, placa "LURI").
 - `02. Assets finais/` — personagem-mestre (4K e 2K), os 12 estados em PNG, versão flat (SVG) e os vídeos gerados no Magnific.
 - `03. Apresentacao/index.html` — o deck (abre direto no navegador; setas para navegar). A página 4 "Aplicações" está no HTML com o atributo `hidden`.
+- `04. Entrega Branding/` — pasta de entrega para o time de Branding da Alura (mestre, 13 estados, flat e ícones, animações, deck e estudos), com `LEIA-ME.md` e `LEIA-ME.html`. Fica fora do git, como as pastas 01 e 02; o ZIP `Luri_Entrega-Branding_2026-12-04.zip` na raiz é a versão para envio.
 
 ## Identidade
 
