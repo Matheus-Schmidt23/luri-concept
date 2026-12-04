@@ -64,13 +64,14 @@
   /* ---------- P1 capa ---------- */
   .p1{padding:0}
   .p1 .bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 72% 50%,#0B37D6 0,#0429BC 22%,#010C53 58%,#04061C 100%)}
-  .p1 .vid{position:absolute;right:40px;top:50%;width:1000px;height:1000px;transform:translateY(-50%);object-fit:cover;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 44%,rgba(0,0,0,.6) 56%,transparent 69%);mask-image:radial-gradient(circle at 50% 50%,#000 44%,rgba(0,0,0,.6) 56%,transparent 69%)}
-  .p1 .txt{position:absolute;left:112px;top:50%;transform:translateY(-52%);z-index:2;max-width:900px}
-  .p1 h1{font-size:400px;letter-spacing:-.065em;line-height:.82;margin-top:26px;margin-left:-14px}
+  .p1 .vid{position:absolute;right:88px;top:50%;width:920px;height:920px;transform:translateY(-50%);object-fit:cover;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 44%,rgba(0,0,0,.6) 56%,transparent 69%);mask-image:radial-gradient(circle at 50% 50%,#000 44%,rgba(0,0,0,.6) 56%,transparent 69%)}
+  .p1 .txt{position:absolute;left:112px;top:96px;bottom:118px;width:800px;z-index:2;display:flex;flex-direction:column;justify-content:space-between}
+  .p1 .hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:24px}
+  .p1 h1{font-size:340px;letter-spacing:-.06em;line-height:.8;margin:0 0 0 -12px}
   .p1 h1 em{font-style:normal;color:var(--a300)}
-  .p1 .sub{font-family:var(--display);font-weight:300;font-size:46px;line-height:1.16;letter-spacing:-.025em;max-width:700px;margin-top:34px}
-  .p1 .meta{margin-top:52px;display:flex;gap:44px;font-size:14px;letter-spacing:.1em;text-transform:uppercase;font-family:var(--display);font-weight:500;color:#A7A9B4}
-  .p1 .meta b{display:block;color:#fff;font-weight:500;margin-top:6px;letter-spacing:.02em;text-transform:none;font-size:18px}
+  .p1 .sub{font-family:var(--display);font-weight:300;font-size:36px;line-height:1.32;letter-spacing:-.02em;max-width:690px;margin-top:40px;color:rgba(255,255,255,.86);text-wrap:balance}
+  .p1 .meta{display:flex;gap:64px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-family:var(--display);font-weight:500;color:#8A8DA0}
+  .p1 .meta b{display:block;color:#fff;font-weight:500;margin-top:8px;letter-spacing:.01em;text-transform:none;font-size:17px}
   .p1 .foot{z-index:2}
 
   /* ---------- P2 conceito + vídeos ---------- */
@@ -203,8 +204,10 @@
   <video class="vid" src="assets/v00_capa.mp4" autoplay muted loop playsinline></video>
   <div class="txt">
     <div class="kicker"><span class="num">01</span> Visual Concept · Mascote Alura</div>
-    <h1>Luri<em>.</em></h1>
-    <p class="sub">A mascote que mergulha no conhecimento junto com quem aprende.</p>
+    <div class="hero">
+      <h1>Luri<em>.</em></h1>
+      <p class="sub">A mascote que mergulha no conhecimento junto com quem aprende.</p>
+    </div>
     <div class="meta">
       <div>Versão<b>Conceito v1 · para aprovação</b></div>
       <div>Data<b>Dezembro 2026</b></div>
